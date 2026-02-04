@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You ❤️</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg,#ff4d6d,#ff758f);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  text-align: center;
+}
+
+/* CARD */
+.card {
+  background: rgba(0,0,0,0.25);
+  padding: 24px;
+  border-radius: 20px;
+  width: 90%;
+  max-width: 340px;
+  animation: heartbeat 2s infinite;
+}
+
+@keyframes heartbeat {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+button {
+  padding: 12px 22px;
+  border: none;
+  border-radius: 30px;
+  font-size: 1rem;
+  cursor: pointer;
+  margin: 10px;
+}
+
+#yes { background:#2ecc71; color:white; }
+#no { background:#e74c3c; color:white; position:absolute; }
+
+/* ROSE PETALS */
+.petal {
+  position: fixed;
+  top: -10%;
+  font-size: 22px;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(120vh) rotate(360deg);
+  }
+}
+
+/* SLIDESHOW */
+.slide {
+  width: 250px;
+  height: 300px;
+  border-radius: 15px;
+  object-fit: cover;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+  animation: fade 2s;
+}
+
+@keyframes fade {
+  from { opacity:0; }
+  to { opacity:1; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+  <h1>Hey Love 💕</h1>
+  <p>From my heart to this screen…<br>Will you be my Valentine? 🌹</p>
+  <button id="yes" onclick="yesClicked()">Yes 💖</button>
+  <button id="no" ontouchstart="moveNo()" onmouseover="moveNo()">No 😅</button>
+</div>
+
+<script>
+/* ROSE PETALS */
+setInterval(() => {
+  const petal = document.createElement("div");
+  petal.className = "petal";
+  petal.innerText = "🌹";
+  petal.style.left = Math.random() * 100 + "vw";
+  petal.style.animationDuration = 4 + Math.random() * 4 + "s";
+  document.body.appendChild(petal);
+  setTimeout(() => petal.remove(), 8000);
+}, 500);
+
+/* NO BUTTON ESCAPE */
+function moveNo() {
+  const btn = document.getElementById("no");
+  btn.style.left = Math.random() * 80 + "vw";
+  btn.style.top = Math.random() * 80 + "vh";
+}
+
+/* YES CLICK */
+function yesClicked() {
+  if (navigator.vibrate) navigator.vibrate([200,100,200]);
+
+  startSlideshow();
+}
+
+/* PHOTO SLIDESHOW */
+const photos = [
+  "photo1.jpg",
+  "photo2.jpg",
+  "photo3.jpg"
+];
+let index = 0;
+
+function startSlideshow() {
+  document.body.innerHTML = `
+    <h1>Our Moments 💞</h1>
+    <img id="img" class="slide" src="">
+    <p>Tap to continue ❤️</p>
+  `;
+  showNext();
+  document.body.onclick = showNext;
+}
+
+function showNext() {
+  if (index < photos.length) {
+    document.getElementById("img").src = photos[index++];
+  } else {
+    secretUnlock();
+  }
+}
+
+/* SECRET MESSAGE */
+function secretUnlock() {
+  document.body.innerHTML = `
+    <h1>One Last Thing 🔐</h1>
+    <p>Enter the secret word:</p>
+    <input id="pass" placeholder="hint: my nickname ❤️"
+      style="padding:10px;border-radius:20px;border:none;">
+    <br><br>
+    <button onclick="check()">Unlock 💌</button>
+  `;
+}
+
+function check() {
+  const value = document.getElementById("pass").value.toLowerCase();
+  if (value === "love") {  // change secret word here
+    finalSurprise();
+  } else {
+    alert("Wrong 😜 try again");
+  }
+}
+
+/* FINAL SURPRISE */
+function finalSurprise() {
+  document.body.innerHTML = `
+    <div style="padding:20px;">
+      <h1>Forever Starts Now 💍</h1>
+      <p>
+        You are my today, my tomorrow,<br>
+        my always ❤️<br><br>
+        I love you endlessly 🥺💖
+      </p>
+    </div>
+  `;
+}
+</script>
+
+</body>
+</html>
